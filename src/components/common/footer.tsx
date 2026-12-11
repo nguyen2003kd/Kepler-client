@@ -8,6 +8,7 @@ import { Logo } from "@/api/models/logo";
 import { getResponsiveImage } from "@/lib/responsive-image";
 import links from "@/lib/links";
 import {
+  ChevronDown,
   Facebook,
   Instagram,
   Linkedin,
@@ -19,6 +20,7 @@ import {
 } from "lucide-react";
 import Image from "@/components/common/safe-image";
 import Link from "next/link";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
 interface LogoWithFile extends Logo {
@@ -31,6 +33,7 @@ interface LogoWithFile extends Logo {
 
 const Footer = () => {
   const { i18n } = useTranslation();
+  const [officesOpen, setOfficesOpen] = useState(false);
   const { data } = useGetApiV10Footer({
     filters: "is_active==true",
   });
@@ -253,7 +256,7 @@ const Footer = () => {
             {/* Địa chỉ */}
             <div className="border-t border-border pt-4">
               <div className="flex flex-col gap-1.5">
-                {addresses.map((addr, index) => (
+                {addresses.slice(0, 2).map((addr, index) => (
                   <div key={index} className="text-sm group">
                     <p className="font-semibold mb-1.5 text-foreground group-hover:text-primary transition-colors">
                       {addr.title}
@@ -263,6 +266,38 @@ const Footer = () => {
                     </p>
                   </div>
                 ))}
+
+                {/* Văn phòng chi nhánh - dropdown bấm mới xổ */}
+                {addresses.length > 2 && (
+                  <div>
+                    <button
+                      type="button"
+                      onClick={() => setOfficesOpen(!officesOpen)}
+                      className="flex items-center justify-between w-full text-sm font-semibold text-foreground hover:text-primary transition-colors py-1"
+                    >
+                      <span>Văn phòng và Chi nhánh</span>
+                      <ChevronDown
+                        className={`w-4 h-4 transition-transform duration-300 ${officesOpen ? "rotate-180" : ""}`}
+                      />
+                    </button>
+                    {officesOpen && (
+                      <div className="flex flex-col gap-1.5 mt-1.5">
+                        {addresses.slice(2).map((addr, index) => (
+                          <div key={index} className="text-sm group">
+                            {addr.title && (
+                              <p className="font-semibold mb-1.5 text-foreground group-hover:text-primary transition-colors">
+                                {addr.title}
+                              </p>
+                            )}
+                            <p className="text-muted-foreground leading-relaxed group-hover:text-foreground transition-colors">
+                              {addr.location}
+                            </p>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                )}
               </div>
             </div>
           </div>

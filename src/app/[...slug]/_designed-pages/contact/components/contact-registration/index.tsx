@@ -10,6 +10,8 @@ import { Textarea } from "@/components/ui/textarea";
 import { toast } from "@/components/ui/toaster";
 import { useBaseConfigByKey } from "@/lib/base-config-helpers";
 import {
+  ChevronDown,
+  Globe,
   Headphones,
   Mail,
   MapPin,
@@ -27,6 +29,7 @@ interface AddressItem {
   phone: string;
   email?: string;
   hotline?: string;
+  website?: string;
 }
 
 export default function ContactRegistrationSection() {
@@ -46,26 +49,33 @@ export default function ContactRegistrationSection() {
     {
       id: 1,
       name: "Trụ sở chính — TP.HCM",
-      address: "Tòa nhà Kepler, Quận 1, TP. Hồ Chí Minh",
-      phone: "028 0000 000",
-      hotline: "1900 0000",
-      email: "contact@keplergroup.vn",
+      address: "15 Trần Thánh Tông, Phường Tân Sơn, TP.HCM",
+      phone: "0903 642 469",
+      email: "keplerproperty@gmail.com",
+      website: "www.kepler.com.vn",
     },
     {
       id: 2,
+      name: "Văn phòng giao dịch",
+      address: "756-758 Trường Chinh, Phường Tân Sơn, TP.HCM",
+      phone: "0903 642 469",
+      email: "keplerproperty@gmail.com",
+    },
+    {
+      id: 3,
       name: "Văn phòng Hà Nội",
       address: "Kepler Hanoi, Quận Cầu Giấy, TP. Hà Nội",
       phone: "024 0000 000",
       email: "hanoi@keplergroup.vn",
     },
     {
-      id: 3,
+      id: 4,
       name: "Văn phòng Đà Nẵng",
       address: "Kepler Da Nang, Quận Hải Châu, TP. Đà Nẵng",
       phone: "0236 0000 000",
     },
     {
-      id: 4,
+      id: 5,
       name: "Văn phòng Cần Thơ",
       address: "Kepler Can Tho, Quận Ninh Kiều, TP. Cần Thơ",
       phone: "0292 0000 000",
@@ -114,6 +124,8 @@ export default function ContactRegistrationSection() {
       },
     },
   });
+
+  const [officesOpen, setOfficesOpen] = useState(false);
 
   const [formData, setFormData] = useState<Omit<Contact, "id" | "created_at">>({
     name: "",
@@ -284,158 +296,156 @@ export default function ContactRegistrationSection() {
                 </div>
 
                 <div className="space-y-3 max-h-[580px] overflow-y-auto pr-1">
-                  {/* Trụ sở chính - Full width */}
-                  {addresses[0] && (
-                    <div className="group bg-white/5 backdrop-blur-sm hover:bg-white/10 border border-white/10 hover:border-white/20 rounded-lg p-4 transition-all duration-300">
+                  {/* Trụ sở chính & văn phòng giao dịch - Full width */}
+                  {addresses.slice(0, 2).map((addr) => (
+                    <div
+                      key={addr.id}
+                      className="group bg-white/5 backdrop-blur-sm hover:bg-white/10 border border-white/10 hover:border-white/20 rounded-lg p-4 transition-all duration-300"
+                    >
                       <h4 className="font-semibold text-white text-sm mb-2 flex items-center gap-2">
                         <MapPin className="w-4 h-4 text-red-400" />
-                        {addresses[0].name}
+                        {addr.name}
                       </h4>
                       <div className="space-y-1.5 pl-3 text-xs">
                         <div className="flex items-start gap-2">
                           <MapPin className="w-3 h-3 text-white mt-0.5 flex-shrink-0" />
                           <p className="text-gray-200 leading-snug">
-                            {addresses[0].address}
+                            {addr.address}
                           </p>
                         </div>
                         <div className="flex items-center gap-2">
                           <Phone className="w-3 h-3 text-white flex-shrink-0" />
                           <a
-                            href={`tel:${addresses[0].phone.replace(/[^\d]/g, "")}`}
+                            href={`tel:${addr.phone.replace(/[^\d]/g, "")}`}
                             className="text-gray-200 hover:text-white transition-colors hover:underline"
                           >
-                            {addresses[0].phone}
+                            {addr.phone}
                           </a>
                         </div>
-                        {addresses[0].hotline && (
+                        {addr.hotline && (
                           <div className="flex items-center gap-2">
                             <Headphones className="w-3 h-3 text-white flex-shrink-0" />
                             <span className="text-gray-400">{t("hotline")}: </span>
                             <a
-                              href={`tel:${addresses[0].hotline.replace(/[^\d]/g, "")}`}
+                              href={`tel:${addr.hotline.replace(/[^\d]/g, "")}`}
                               className="text-red-200 hover:text-white transition-colors font-medium hover:underline"
                             >
-                              {addresses[0].hotline}
+                              {addr.hotline}
                             </a>
                           </div>
                         )}
-                        {addresses[0].email && (
+                        {addr.email && (
                           <div className="flex items-center gap-2">
                             <Mail className="w-3 h-3 text-white flex-shrink-0" />
                             <a
-                              href={`mailto:${addresses[0].email}`}
+                              href={`mailto:${addr.email}`}
                               className="text-gray-200 hover:text-white transition-colors hover:underline"
                             >
-                              {addresses[0].email}
+                              {addr.email}
+                            </a>
+                          </div>
+                        )}
+                        {addr.website && (
+                          <div className="flex items-center gap-2">
+                            <Globe className="w-3 h-3 text-white flex-shrink-0" />
+                            <a
+                              href={addr.website.startsWith("http") ? addr.website : `https://${addr.website}`}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="text-gray-200 hover:text-white transition-colors hover:underline"
+                            >
+                              {addr.website}
                             </a>
                           </div>
                         )}
                       </div>
                     </div>
-                  )}
+                  ))}
 
-                  {/* Trụ sở 1-4 - 2 columns nhe */}
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                    {addresses.slice(1, 5).map((addr) => (
-                      <div
-                        key={addr.id}
-                        className="group bg-white/5 backdrop-blur-sm hover:bg-white/10 border border-white/10 hover:border-white/20 rounded-lg p-4 transition-all duration-300"
+                  {/* Văn phòng chi nhánh - dropdown bấm mới xổ */}
+                  {addresses.length > 2 && (
+                    <div className="border border-white/10 rounded-lg overflow-hidden">
+                      <button
+                        type="button"
+                        onClick={() => setOfficesOpen(!officesOpen)}
+                        className="w-full flex items-center justify-between bg-white/5 hover:bg-white/10 backdrop-blur-sm px-4 py-3 text-sm font-semibold text-white transition-colors duration-300"
                       >
-                        <h4 className="font-semibold text-white text-sm mb-2 flex items-center gap-2">
+                        <span className="flex items-center gap-2">
                           <MapPin className="w-4 h-4 text-red-400" />
-                          {addr.name}
-                        </h4>
-                        <div className="space-y-1.5 pl-3 text-xs">
-                          <div className="flex items-start gap-2">
-                            <MapPin className="w-3 h-3 text-white mt-0.5 flex-shrink-0" />
-                            <p className="text-gray-200 leading-snug">
-                              {addr.address}
-                            </p>
-                          </div>
-                          <div className="flex items-center gap-2">
-                            <Phone className="w-3 h-3 text-white flex-shrink-0" />
-                            <a
-                              href={`tel:${addr.phone.replace(/[^\d]/g, "")}`}
-                              className="text-gray-200 hover:text-white transition-colors hover:underline"
+                          {t("branchOffices")}
+                        </span>
+                        <ChevronDown
+                          className={`w-4 h-4 text-white transition-transform duration-300 ${officesOpen ? "rotate-180" : ""}`}
+                        />
+                      </button>
+                      {officesOpen && (
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 p-3">
+                          {addresses.slice(2).map((addr) => (
+                            <div
+                              key={addr.id}
+                              className="group bg-white/5 backdrop-blur-sm hover:bg-white/10 border border-white/10 hover:border-white/20 rounded-lg p-4 transition-all duration-300"
                             >
-                              {addr.phone}
-                            </a>
-                          </div>
-                          {addr.hotline && (
-                            <div className="flex items-center gap-2">
-                              <Headphones className="w-3 h-3 text-white flex-shrink-0" />
-                              <span className="text-gray-400">{t("hotline")}: </span>
-                              <a
-                                href={`tel:${addr.hotline.replace(/[^\d]/g, "")}`}
-                                className="text-red-200 hover:text-white transition-colors font-medium hover:underline"
-                              >
-                                {addr.hotline}
-                              </a>
+                              <h4 className="font-semibold text-white text-sm mb-2 flex items-center gap-2">
+                                <MapPin className="w-4 h-4 text-red-400" />
+                                {addr.name}
+                              </h4>
+                              <div className="space-y-1.5 pl-3 text-xs">
+                                <div className="flex items-start gap-2">
+                                  <MapPin className="w-3 h-3 text-white mt-0.5 flex-shrink-0" />
+                                  <p className="text-gray-200 leading-snug">
+                                    {addr.address}
+                                  </p>
+                                </div>
+                                <div className="flex items-center gap-2">
+                                  <Phone className="w-3 h-3 text-white flex-shrink-0" />
+                                  <a
+                                    href={`tel:${addr.phone.replace(/[^\d]/g, "")}`}
+                                    className="text-gray-200 hover:text-white transition-colors hover:underline"
+                                  >
+                                    {addr.phone}
+                                  </a>
+                                </div>
+                                {addr.hotline && (
+                                  <div className="flex items-center gap-2">
+                                    <Headphones className="w-3 h-3 text-white flex-shrink-0" />
+                                    <span className="text-gray-400">{t("hotline")}: </span>
+                                    <a
+                                      href={`tel:${addr.hotline.replace(/[^\d]/g, "")}`}
+                                      className="text-red-200 hover:text-white transition-colors font-medium hover:underline"
+                                    >
+                                      {addr.hotline}
+                                    </a>
+                                  </div>
+                                )}
+                                {addr.email && (
+                                  <div className="flex items-center gap-2">
+                                    <Mail className="w-3 h-3 text-white flex-shrink-0" />
+                                    <a
+                                      href={`mailto:${addr.email}`}
+                                      className="text-gray-200 hover:text-white transition-colors hover:underline"
+                                    >
+                                      {addr.email}
+                                    </a>
+                                  </div>
+                                )}
+                                {addr.website && (
+                                  <div className="flex items-center gap-2">
+                                    <Globe className="w-3 h-3 text-white flex-shrink-0" />
+                                    <a
+                                      href={addr.website.startsWith("http") ? addr.website : `https://${addr.website}`}
+                                      target="_blank"
+                                      rel="noreferrer"
+                                      className="text-gray-200 hover:text-white transition-colors hover:underline"
+                                    >
+                                      {addr.website}
+                                    </a>
+                                  </div>
+                                )}
+                              </div>
                             </div>
-                          )}
-                          {addr.email && (
-                            <div className="flex items-center gap-2">
-                              <Mail className="w-3 h-3 text-white flex-shrink-0" />
-                              <a
-                                href={`mailto:${addr.email}`}
-                                className="text-gray-200 hover:text-white transition-colors hover:underline"
-                              >
-                                {addr.email}
-                              </a>
-                            </div>
-                          )}
+                          ))}
                         </div>
-                      </div>
-                    ))}
-                  </div>
-
-                  {/* Địa chỉ thứ 6 nằm full nhe */}
-                  {addresses[5] && (
-                    <div className="group bg-white/5 backdrop-blur-sm hover:bg-white/10 border border-white/10 hover:border-white/20 rounded-lg p-4 transition-all duration-300">
-                      <h4 className="font-semibold text-white text-sm mb-2 flex items-center gap-2">
-                        <MapPin className="w-4 h-4 text-red-400" />
-                        {addresses[5].name}
-                      </h4>
-                      <div className="space-y-1.5 pl-3 text-xs">
-                        <div className="flex items-start gap-2">
-                          <MapPin className="w-3 h-3 text-white mt-0.5 flex-shrink-0" />
-                          <p className="text-gray-200 leading-snug">
-                            {addresses[5].address}
-                          </p>
-                        </div>
-                        <div className="flex items-center gap-2">
-                          <Phone className="w-3 h-3 text-white flex-shrink-0" />
-                          <a
-                            href={`tel:${addresses[5].phone.replace(/[^\d]/g, "")}`}
-                            className="text-gray-200 hover:text-white transition-colors hover:underline"
-                          >
-                            {addresses[5].phone}
-                          </a>
-                        </div>
-                        {addresses[5].hotline && (
-                          <div className="flex items-center gap-2">
-                            <Headphones className="w-3 h-3 text-white flex-shrink-0" />
-                            <span className="text-gray-400">{t("hotline")}: </span>
-                            <a
-                              href={`tel:${addresses[5].hotline.replace(/[^\d]/g, "")}`}
-                              className="text-red-200 hover:text-white transition-colors font-medium hover:underline"
-                            >
-                              {addresses[5].hotline}
-                            </a>
-                          </div>
-                        )}
-                        {addresses[5].email && (
-                          <div className="flex items-center gap-2">
-                            <Mail className="w-3 h-3 text-white flex-shrink-0" />
-                            <a
-                              href={`mailto:${addresses[5].email}`}
-                              className="text-gray-200 hover:text-white transition-colors hover:underline"
-                            >
-                              {addresses[5].email}
-                            </a>
-                          </div>
-                        )}
-                      </div>
+                      )}
                     </div>
                   )}
                 </div>

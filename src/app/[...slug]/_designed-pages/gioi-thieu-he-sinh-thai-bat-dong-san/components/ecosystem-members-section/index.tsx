@@ -24,7 +24,7 @@ const ecosystemMembers = [
   },
   {
     slug: "kpc-appraisal",
-    name: "Kepler Appraisal – KAC",
+    name: "Kepler Valuation – KVC",
     description: "Thẩm định giá bất động sản, doanh nghiệp, máy móc thiết bị và tài sản.",
     link: "/he-sinh-thai/kpc-appraisal",
     icon: Award,
@@ -38,7 +38,7 @@ const ecosystemMembers = [
   },
   {
     slug: "kac-advisory",
-    name: "Kepler M&A – KMAC",
+    name: "Kepler Corporate Advisory – KCA",
     description: "Tư vấn M&A, tái cấu trúc doanh nghiệp và tư vấn tài chính đầu tư.",
     link: "/he-sinh-thai/kac-advisory",
     icon: TrendingUp,

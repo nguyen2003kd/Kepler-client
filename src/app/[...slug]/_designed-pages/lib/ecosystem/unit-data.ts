@@ -48,7 +48,7 @@ export const units: Record<string, EcosystemUnit> = {
       "Chủ đầu tư, doanh nghiệp bất động sản, nhà đầu tư cá nhân/tổ chức, quỹ đầu tư, ngân hàng, tổ chức tài chính và chủ sở hữu tài sản.",
   },
   "kpc-appraisal": {
-    name: "Kepler Appraisal – KAC",
+    name: "Kepler Valuation – KVC",
     eyebrow: "Thẩm định giá & Tư vấn giá trị",
     image: "/images/banner-2.jpg",
     description:
@@ -60,7 +60,7 @@ export const units: Record<string, EcosystemUnit> = {
       "Dự án",
     ],
     overview:
-      "KAC tập trung xây dựng năng lực chuyên sâu về thẩm định giá, phân tích thị trường và tư vấn giá trị, phục vụ cả mục đích pháp lý, tài chính và đầu tư. KAC kết hợp phương pháp thẩm định chuyên nghiệp với dữ liệu thị trường và phân tích đầu tư để hỗ trợ khách hàng ra quyết định tài chính, đầu tư và giao dịch.",
+      "KVC tập trung xây dựng năng lực chuyên sâu về thẩm định giá, phân tích thị trường và tư vấn giá trị, phục vụ cả mục đích pháp lý, tài chính và đầu tư. KVC kết hợp phương pháp thẩm định chuyên nghiệp với dữ liệu thị trường và phân tích đầu tư để hỗ trợ khách hàng ra quyết định tài chính, đầu tư và giao dịch.",
     industries: [
       "Thẩm định giá bất động sản",
       "Thẩm định giá dự án",
@@ -125,14 +125,14 @@ export const units: Record<string, EcosystemUnit> = {
       "Chủ sở hữu tòa nhà, chủ đầu tư, doanh nghiệp, nhà đầu tư và các tổ chức sở hữu danh mục bất động sản.",
   },
   "kac-advisory": {
-    name: "Kepler M&A – KMAC",
+    name: "Kepler Corporate Advisory – KCA",
     eyebrow: "M&A & Tư vấn BĐS doanh nghiệp",
     image: "/images/banner-3.jpg",
     description:
       "Chuyên tư vấn mua bán & sáp nhập, chuyển nhượng dự án, doanh nghiệp và tài sản bất động sản, kết nối bên bán, bên mua và nguồn vốn.",
     items: ["Tư vấn đầu tư", "M&A", "Tái cấu trúc", "Tư vấn tài chính"],
     overview:
-      "KMAC là đơn vị chuyên trách các giao dịch bất động sản có cấu trúc phức tạp, tập trung vào việc tạo lập và thực hiện các thương vụ có giá trị. KMAC hỗ trợ toàn bộ quá trình từ tìm kiếm cơ hội, định giá, phân tích thương vụ, thẩm định chi tiết, đàm phán đến hoàn tất giao dịch.",
+      "KCA là đơn vị chuyên trách các giao dịch bất động sản có cấu trúc phức tạp, tập trung vào việc tạo lập và thực hiện các thương vụ có giá trị. KCA hỗ trợ toàn bộ quá trình từ tìm kiếm cơ hội, định giá, phân tích thương vụ, thẩm định chi tiết, đàm phán đến hoàn tất giao dịch.",
     industries: [
       "Mua bán & sáp nhập doanh nghiệp",
       "Mua bán & sáp nhập dự án bất động sản",
