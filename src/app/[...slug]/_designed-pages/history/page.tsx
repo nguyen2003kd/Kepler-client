@@ -206,18 +206,18 @@ export default function HistoryPage() {
             </section>
 
             {/* Stats */}
-            <section className="relative bg-gray-950 py-16 md:py-20 overflow-hidden">
-              <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_rgba(239,68,68,0.10),_transparent_60%)]" />
+            <section className="relative bg-gray-300 py-16 md:py-20 overflow-hidden">
+              <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_rgba(239,68,68,0.06),_transparent_60%)]" />
               <div className="relative max-w-[1400px] mx-auto px-6 lg:px-12">
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-5">
                   {stats.map((s, idx) => (
                     <FadeIn key={s.label} delay={idx * 0.08}>
-                      <div className="p-6 rounded-2xl border border-white/10 bg-white/5 text-center">
-                        <s.icon className="h-6 w-6 text-red-400 mx-auto mb-4" />
-                        <div className="text-3xl md:text-4xl font-black text-white tracking-tight">
+                      <div className="p-6 rounded-2xl border border-gray-200 bg-white text-center hover:shadow-md transition-shadow">
+                        <s.icon className="h-6 w-6 text-red-600 mx-auto mb-4" />
+                        <div className="text-3xl md:text-4xl font-black text-gray-900 tracking-tight">
                           {s.value}
                         </div>
-                        <div className="mt-1 text-sm text-gray-400 uppercase tracking-wider font-medium">
+                        <div className="mt-1 text-sm text-gray-500 uppercase tracking-wider font-medium">
                           {s.label}
                         </div>
                       </div>
@@ -348,14 +348,14 @@ export default function HistoryPage() {
                   className="object-cover opacity-15"
                   sizes="100vw"
                 />
-                <div className="absolute inset-0 bg-gray-950/90" />
+                <div className="absolute inset-0 bg-gray-300/90" />
               </div>
               <div className="relative max-w-[1400px] mx-auto px-6 lg:px-12">
                 <FadeIn className="text-center max-w-2xl mx-auto mb-16">
-                  <span className="text-sm font-semibold tracking-wider text-red-400 uppercase">
+                  <span className="text-sm font-semibold tracking-wider text-red-600 uppercase">
                     Tầm nhìn tương lai
                   </span>
-                  <h2 className="mt-4 text-3xl md:text-4xl font-extrabold tracking-tight text-white">
+                  <h2 className="mt-4 text-3xl md:text-4xl font-extrabold tracking-tight text-gray-900">
                     Tiếp tục viết tiếp câu chuyện
                   </h2>
                   <div className="mx-auto mt-6 h-1 w-20 rounded-full bg-red-500" />
@@ -364,14 +364,14 @@ export default function HistoryPage() {
                 <div className="grid md:grid-cols-3 gap-6">
                   {futurePillars.map((p, idx) => (
                     <FadeIn key={p.title} delay={idx * 0.08}>
-                      <div className="h-full p-8 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition-all duration-300">
-                        <div className="w-14 h-14 rounded-2xl bg-red-600/20 border border-red-500/30 flex items-center justify-center mb-6">
-                          <p.icon className="h-6 w-6 text-red-400" />
+                      <div className="h-full p-8 rounded-2xl bg-white border border-gray-200 hover:shadow-lg transition-all duration-300">
+                        <div className="w-14 h-14 rounded-2xl bg-red-50 border border-red-200 flex items-center justify-center mb-6">
+                          <p.icon className="h-6 w-6 text-red-600" />
                         </div>
-                        <h3 className="text-xl font-bold text-white mb-3">
+                        <h3 className="text-xl font-bold text-gray-900 mb-3">
                           {p.title}
                         </h3>
-                        <p className="text-gray-400 leading-relaxed">
+                        <p className="text-gray-600 leading-relaxed">
                           {p.text}
                         </p>
                       </div>

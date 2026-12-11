@@ -17,7 +17,13 @@ export default function AboutHero({
   image,
 }: AboutHeroProps) {
   return (
-    <section className="relative bg-gray-900 text-white overflow-hidden">
+    <section
+      className={`relative overflow-hidden ${
+        image
+          ? "bg-gray-900 text-white"
+          : "bg-gradient-to-br from-gray-200 via-gray-300 to-gray-400 text-gray-900"
+      }`}
+    >
       {image && (
         <div className="absolute inset-0">
           <SafeImage
@@ -32,7 +38,7 @@ export default function AboutHero({
         </div>
       )}
       {/* Background effects */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_rgba(239,68,68,0.15),_transparent_60%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_rgba(239,68,68,0.10),_transparent_60%)]" />
       <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-red-500/40 to-transparent" />
       <div className="absolute -top-20 -right-20 w-96 h-96 rounded-full bg-red-600/10 blur-[100px] pointer-events-none" />
 
@@ -44,14 +50,22 @@ export default function AboutHero({
           className="max-w-3xl"
         >
           <div className="mb-6">
-            <span className="text-sm font-semibold tracking-wider text-red-400 uppercase">
+            <span
+              className={`text-sm font-semibold tracking-wider uppercase ${
+                image ? "text-red-400" : "text-red-600"
+              }`}
+            >
               {eyebrow}
             </span>
           </div>
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight mb-6">
             {title}
           </h1>
-          <p className="text-lg md:text-xl text-gray-300 leading-relaxed max-w-2xl">
+          <p
+            className={`text-lg md:text-xl leading-relaxed max-w-2xl ${
+              image ? "text-gray-300" : "text-gray-700"
+            }`}
+          >
             {description}
           </p>
           <div className="mt-8 h-1 w-20 rounded-full bg-red-500" />
