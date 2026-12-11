@@ -21,9 +21,9 @@ const FALLBACK_IMAGE = "/images/category-banner-investment.png";
 
 const FALLBACK_MEMBERS: EcosystemMember[] = [
   { slug: "kepler-property", name: "Kepler Property – KPC Group", description: "Tư vấn đầu tư, môi giới, phát triển dự án và kinh doanh bất động sản.", image: FALLBACK_IMAGE, link: "/he-sinh-thai/kepler-property" },
-  { slug: "kpc-appraisal", name: "Kepler Appraisal – KAC", description: "Thẩm định giá bất động sản, doanh nghiệp, máy móc thiết bị và tài sản.", image: FALLBACK_IMAGE, link: "/he-sinh-thai/kpc-appraisal" },
+  { slug: "kpc-appraisal", name: "Kepler Valuation – KVC", description: "Thẩm định giá bất động sản, doanh nghiệp, máy móc thiết bị và tài sản.", image: FALLBACK_IMAGE, link: "/he-sinh-thai/kpc-appraisal" },
   { slug: "kmc-management", name: "Kepler Management – KMC", description: "Quản lý, vận hành và khai thác bất động sản.", image: FALLBACK_IMAGE, link: "/he-sinh-thai/kmc-management" },
-  { slug: "kac-advisory", name: "Kepler M&A – KMAC", description: "Tư vấn đầu tư, M&A, tái cấu trúc, tài chính và gọi vốn.", image: FALLBACK_IMAGE, link: "/he-sinh-thai/kac-advisory" },
+  { slug: "kac-advisory", name: "Kepler Corporate Advisory – KCA", description: "Tư vấn đầu tư, M&A, tái cấu trúc, tài chính và gọi vốn.", image: FALLBACK_IMAGE, link: "/he-sinh-thai/kac-advisory" },
   { slug: "k-homes", name: "Kepler Construction – KCC", description: "Thiết kế kiến trúc, nội thất, thi công và cải tạo công trình.", image: FALLBACK_IMAGE, link: "/he-sinh-thai/k-homes" },
   { slug: "kepler-land", name: "Kepler Land – Sàn giao dịch BĐS", description: "Sàn giao dịch bất động sản.", image: FALLBACK_IMAGE, link: "/he-sinh-thai/kepler-land" },
   { slug: "bizoffice", name: "BizOffice", description: "Hệ thống quản lý và khai thác mặt bằng, bất động sản thương mại.", image: FALLBACK_IMAGE, link: "/he-sinh-thai/bizoffice" },
