@@ -17,9 +17,9 @@ interface EcosystemMember {
 
 const FALLBACK_MEMBERS: EcosystemMember[] = [
   { name: "Kepler Property – KPC Group", description: "Tư vấn đầu tư, môi giới, phát triển dự án và kinh doanh bất động sản.", link: "/he-sinh-thai/kepler-property", icon: Building2 },
-  { name: "Kepler Appraisal – KAC", description: "Thẩm định giá bất động sản, doanh nghiệp, máy móc thiết bị và tài sản.", link: "/he-sinh-thai/kpc-appraisal", icon: Building2 },
+  { name: "Kepler Valuation – KVC", description: "Thẩm định giá bất động sản, doanh nghiệp, máy móc thiết bị và tài sản.", link: "/he-sinh-thai/kpc-appraisal", icon: Building2 },
   { name: "Kepler Management – KMC", description: "Quản lý, vận hành và khai thác bất động sản.", link: "/he-sinh-thai/kmc-management", icon: Building2 },
-  { name: "Kepler M&A – KMAC", description: "Tư vấn M&A, tái cấu trúc doanh nghiệp và tư vấn tài chính đầu tư.", link: "/he-sinh-thai/kac-advisory", icon: Building2 },
+  { name: "Kepler Corporate Advisory – KCA", description: "Tư vấn M&A, tái cấu trúc doanh nghiệp và tư vấn tài chính đầu tư.", link: "/he-sinh-thai/kac-advisory", icon: Building2 },
   { name: "Kepler Construction – KCC", description: "Thiết kế kiến trúc, nội thất, thi công xây dựng mới và cải tạo công trình.", link: "/he-sinh-thai/k-homes", icon: Building2 },
   { name: "Kepler Land – Sàn giao dịch BĐS", description: "Môi giới và phân phối bất động sản cá nhân hoặc dự án bất động sản.", link: "/he-sinh-thai/kepler-land", icon: Building2 },
   { name: "Real Hub Platform", description: "Giải pháp số bất động sản. Nền tảng công nghệ kết nối dữ liệu, tài sản, nhà đầu tư và hệ sinh thái dịch vụ.", link: "/realhub", icon: Building2 },

@@ -7,7 +7,7 @@ const stories: Record<string, { label: string; title: string; copy: string; stat
   "kpc-appraisal": {
     label: "Thẩm định giá & Tư vấn giá trị",
     title: "Một quyết định tốt bắt đầu từ một giá trị đúng.",
-    copy: "KAC tập trung xây dựng năng lực chuyên sâu về thẩm định giá, phân tích thị trường và tư vấn giá trị, phục vụ cả mục đích pháp lý, tài chính và đầu tư. KAC kết hợp phương pháp thẩm định chuyên nghiệp với dữ liệu thị trường và phân tích đầu tư để hỗ trợ khách hàng ra quyết định tài chính, đầu tư và giao dịch.",
+    copy: "KVC tập trung xây dựng năng lực chuyên sâu về thẩm định giá, phân tích thị trường và tư vấn giá trị, phục vụ cả mục đích pháp lý, tài chính và đầu tư. KVC kết hợp phương pháp thẩm định chuyên nghiệp với dữ liệu thị trường và phân tích đầu tư để hỗ trợ khách hàng ra quyết định tài chính, đầu tư và giao dịch.",
     stat: "100%",
     statLabel: "Độc lập & khách quan",
   },
@@ -21,7 +21,7 @@ const stories: Record<string, { label: string; title: string; copy: string; stat
   "kac-advisory": {
     label: "M&A & Tư vấn BĐS doanh nghiệp",
     title: "Biến chiến lược thành giá trị có thể đo lường.",
-    copy: "KMAC là đơn vị chuyên trách các giao dịch bất động sản có cấu trúc phức tạp, tập trung vào việc tạo lập và thực hiện các thương vụ có giá trị. KMAC hỗ trợ toàn bộ quá trình từ tìm kiếm cơ hội, định giá, phân tích thương vụ, thẩm định chi tiết, đàm phán đến hoàn tất giao dịch.",
+    copy: "KCA là đơn vị chuyên trách các giao dịch bất động sản có cấu trúc phức tạp, tập trung vào việc tạo lập và thực hiện các thương vụ có giá trị. KCA hỗ trợ toàn bộ quá trình từ tìm kiếm cơ hội, định giá, phân tích thương vụ, thẩm định chi tiết, đàm phán đến hoàn tất giao dịch.",
     stat: "500+",
     statLabel: "Giao dịch tư vấn",
   },
